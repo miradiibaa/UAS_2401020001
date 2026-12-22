@@ -10,6 +10,11 @@ use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
+    public function permintaans(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Permintaan::class);
+    }
+
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
